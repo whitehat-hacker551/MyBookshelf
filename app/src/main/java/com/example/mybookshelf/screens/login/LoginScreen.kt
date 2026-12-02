@@ -23,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -38,9 +39,10 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.example.mybookshelf.R
+import kotlin.math.log
 
 @Composable
-fun LoginScreen(navtoHome: (String) -> Unit){
+fun LoginScreen(loginViewModel: LoginViewModel,navtoHome: (String) -> Unit){
     Box(
         modifier = Modifier.fillMaxSize()
     ){
@@ -50,7 +52,10 @@ fun LoginScreen(navtoHome: (String) -> Unit){
         Box(
             modifier = Modifier.align(Alignment.Center)
         ){
-            FieldSection(navtoHome)
+            FieldSection(
+                navtoHome,
+                loginViewModel = loginViewModel
+            )
 
         }
     }
@@ -82,16 +87,16 @@ fun Logo(modifier:Modifier= Modifier){
 }
 
 @Composable
-fun FieldSection(navtoHome: (String) -> Unit){
-    var nombre by rememberSaveable() {mutableStateOf("") }
-    var password by rememberSaveable() {mutableStateOf("") }
+fun FieldSection(navtoHome: (String) -> Unit,loginViewModel: LoginViewModel){
+    val nombre by loginViewModel.userName.observeAsState("")
+    val password by loginViewModel.password.observeAsState("")
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ){
 
-        FieldNombre(nombre,onNombreChange = {nombre=it})
-        FieldPassword(password,onPasswordChange = {password=it})
+        FieldNombre(nombre){loginViewModel.onLoginChange(it,password)}
+        FieldPassword(password){loginViewModel.onLoginChange(nombre,it)}
         Row(
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ){
@@ -104,10 +109,10 @@ fun FieldSection(navtoHome: (String) -> Unit){
 }
 
 @Composable
-fun FieldNombre(nombre:String,onNombreChange:(String)->Unit){
+fun FieldNombre(nombre:String,updateUserName:(String)->Unit){
     TextField(
         value = nombre,
-        onValueChange = onNombreChange,
+        onValueChange = {updateUserName(it)},
         label={
             Text("Nombre de Usuario")
         },
@@ -115,12 +120,12 @@ fun FieldNombre(nombre:String,onNombreChange:(String)->Unit){
     )
 }
 @Composable
-fun FieldPassword(password:String,onPasswordChange:(String)->Unit){
+fun FieldPassword(password:String,updatePassword:(String)->Unit){
     var passVisibility by rememberSaveable(){mutableStateOf(false)}
 
     TextField(
         value = password,
-        onValueChange = onPasswordChange,
+        onValueChange = {updatePassword(it)},
         label={
             Text("Contraseña")
 
