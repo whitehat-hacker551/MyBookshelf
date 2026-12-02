@@ -1,4 +1,4 @@
-package com.example.mybookshelf.screens
+package com.example.mybookshelf.screens.home
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box

@@ -1,11 +1,9 @@
-package com.example.mybookshelf.screens
+package com.example.mybookshelf.screens.login
 
 import android.app.Activity
 import android.content.Context
 import android.widget.Toast
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,7 +29,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -108,7 +105,6 @@ fun FieldSection(navtoHome: (String) -> Unit){
 
 @Composable
 fun FieldNombre(nombre:String,onNombreChange:(String)->Unit){
-    val keyboardController= LocalSoftwareKeyboardController.current
     TextField(
         value = nombre,
         onValueChange = onNombreChange,
@@ -120,7 +116,6 @@ fun FieldNombre(nombre:String,onNombreChange:(String)->Unit){
 }
 @Composable
 fun FieldPassword(password:String,onPasswordChange:(String)->Unit){
-    val keyboardController= LocalSoftwareKeyboardController.current
     var passVisibility by rememberSaveable(){mutableStateOf(false)}
 
     TextField(
