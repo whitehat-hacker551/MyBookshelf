@@ -45,7 +45,7 @@ import com.example.mybookshelf.R
 @Composable
 fun LoginScreen(navtoHome: (String) -> Unit){
     Box(
-        modifier = Modifier.fillMaxSize().border(width = 10.dp, color = Color.Green)
+        modifier = Modifier.fillMaxSize()
     ){
         val context= LocalContext.current
     IconCerrarApp(context,Modifier.padding(top = 50.dp,end=10.dp).align(Alignment.TopEnd))
