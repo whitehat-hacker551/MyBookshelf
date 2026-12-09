@@ -23,7 +23,10 @@ fun NavigationWrapper(){
                 }
             entry<Routes.Home> { key ->
                 HomeScreen(
-                    key.nomUser,onBack = { backStack.removeAt(backStack.lastIndex) }
+                    name =key.nomUser,
+                    onBack = { backStack.removeAt(backStack.lastIndex) },
+                    goToAddScreen = {backStack.add(Routes.AddEdit)},
+                    goToEditScreen={backStack.add(Routes.AddEdit)}
                 )
 
             }

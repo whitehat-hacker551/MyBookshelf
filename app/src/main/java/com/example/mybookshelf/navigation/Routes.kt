@@ -14,4 +14,7 @@ sealed class Routes: NavKey {
 
     }
 
+    @Serializable
+    data object AddEdit:Routes()
+
 }
