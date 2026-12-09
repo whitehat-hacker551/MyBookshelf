@@ -1,7 +1,7 @@
 package com.example.mybookshelf.domain.model
 
 data class Book(
-    val id:String="",
+    //val id:String="",
     val title:String="",
     val author:String="",
     val year:Int?=1900,
