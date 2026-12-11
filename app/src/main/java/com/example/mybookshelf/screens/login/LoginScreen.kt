@@ -32,14 +32,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.example.mybookshelf.R
-import kotlin.math.log
 
 @Composable
 fun LoginScreen(loginViewModel: LoginViewModel,navtoHome: (String) -> Unit){
@@ -90,6 +88,7 @@ fun Logo(modifier:Modifier= Modifier){
 fun FieldSection(navtoHome: (String) -> Unit,loginViewModel: LoginViewModel){
     val nombre by loginViewModel.userName.observeAsState("")
     val password by loginViewModel.password.observeAsState("")
+    val isLoginEnable by loginViewModel.isLoginEnable.observeAsState(false)
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -100,7 +99,7 @@ fun FieldSection(navtoHome: (String) -> Unit,loginViewModel: LoginViewModel){
         Row(
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ){
-            SignInButton(nombre,password,navtoHome)
+            SignInButton(nombre,password,navtoHome,isLoginEnable)
             SignUpButton()
         }
         SignInWithGoogleButton()
@@ -145,25 +144,17 @@ fun FieldPassword(password:String,updatePassword:(String)->Unit){
 
 }
 @Composable
-fun SignInButton(nombre:String,password:String,navtoHome: (String) -> Unit){
+fun SignInButton(
+    nombre: String,
+    password: String,
+    navtoHome: (String) -> Unit,
+    isLoginEnable: Boolean
+){
     val toast = Toast.makeText(LocalContext.current, "Contraseña Incorrecta", Toast.LENGTH_SHORT)
 
     Button(
-        onClick = {
-            if(password=="123456"){
-                if(nombre.contains("@")){
-                    navtoHome(nombre.substringBefore("@"))
-                }else{
-                    navtoHome(nombre)
-
-                }
-            }  else{
-                toast.show()
-            }
-
-        },
-
-
+        onClick = { navtoHome(nombre) },
+        enabled = isLoginEnable,
         modifier = Modifier.padding(top = 10.dp),
         content={Text("Iniciar Sesión")}
     )
