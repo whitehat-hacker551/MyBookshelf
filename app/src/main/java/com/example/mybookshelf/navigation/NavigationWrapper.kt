@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.example.mybookshelf.screens.addedit.AddEditScreen
 import com.example.mybookshelf.screens.home.HomeScreen
 import com.example.mybookshelf.screens.login.LoginScreen
 import com.example.mybookshelf.screens.login.LoginViewModel
@@ -29,6 +30,9 @@ fun NavigationWrapper(){
                     goToEditScreen={backStack.add(Routes.AddEdit)}
                 )
 
+            }
+            entry<Routes.AddEdit> {
+                AddEditScreen()
             }
         }
     )
